@@ -14,10 +14,14 @@ body {
 }
 
 .arena-enter-active {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
 }
 .arena-leave-active {
-  transition: opacity 0.22s ease-in, transform 0.22s ease-in;
+  transition:
+    opacity 0.22s ease-in,
+    transform 0.22s ease-in;
 }
 .arena-enter-from,
 .arena-leave-to {

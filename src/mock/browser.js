@@ -10,7 +10,7 @@ if (import.meta.env.DEV && isBrowser()) {
 
   const realFetch = window.fetch.bind(window);
   window.fetch = async (input, init) => {
-    const url = typeof input === "string" ? input : input?.url ?? "";
+    const url = typeof input === "string" ? input : (input?.url ?? "");
     const match = /^https?:\/\/(?:arena|nui-fallback)\/(.+)$/.exec(url);
     if (!match) return realFetch(input, init);
 
@@ -18,7 +18,9 @@ if (import.meta.env.DEV && isBrowser()) {
     let body = {};
     try {
       if (init?.body) body = JSON.parse(init.body);
-    } catch { /* */ }
+    } catch {
+      /* */
+    }
 
     console.log(`[mock] NUI ${method}`, body);
     return new Response(JSON.stringify({}), {
@@ -50,9 +52,30 @@ if (import.meta.env.DEV && isBrowser()) {
     show: () => send("Show"),
     hide: () => send("Hide"),
     tdm: (team = "Alpha", a = 12, b = 8, limit = 25, streak = 3, players = 8) =>
-      send("Players", { Mode: "tdm", Team: team, AlphaScore: a, BravoScore: b, ScoreLimit: limit, Streek: streak, Players: players }),
-    gungame: (weapon = "AK-47", level = 5, total = 20, streak = 2, players = 6) =>
-      send("Players", { Mode: "gungame", Weapon: weapon, Level: level, Total: total, Streek: streak, Players: players }),
+      send("Players", {
+        Mode: "tdm",
+        Team: team,
+        AlphaScore: a,
+        BravoScore: b,
+        ScoreLimit: limit,
+        Streek: streak,
+        Players: players,
+      }),
+    gungame: (
+      weapon = "AK-47",
+      level = 5,
+      total = 20,
+      streak = 2,
+      players = 6,
+    ) =>
+      send("Players", {
+        Mode: "gungame",
+        Weapon: weapon,
+        Level: level,
+        Total: total,
+        Streek: streak,
+        Players: players,
+      }),
     ffa: (streak = 5, players = 10) =>
       send("Players", { Mode: "ffa", Streek: streak, Players: players }),
     endTdm: (winner = "Alpha") =>
@@ -63,7 +86,15 @@ if (import.meta.env.DEV && isBrowser()) {
 
   const seed = () => {
     send("Show");
-    send("Players", { Mode: "tdm", Team: "Alpha", AlphaScore: 12, BravoScore: 8, ScoreLimit: 25, Streek: 3, Players: 8 });
+    send("Players", {
+      Mode: "tdm",
+      Team: "Alpha",
+      AlphaScore: 12,
+      BravoScore: 8,
+      ScoreLimit: 25,
+      Streek: 3,
+      Players: 8,
+    });
     console.log(
       [
         "%c[mock] arena — helpers:",

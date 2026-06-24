@@ -7,7 +7,10 @@
       <!-- TDM -->
       <template v-if="display === 'players' && data.Mode === 'tdm'">
         <div>
-          <span class="font-jura text-[16px] font-light tracking-[2px]" :class="data.Team === 'Alpha' ? 'text-alpha' : 'text-bravo'">
+          <span
+            class="font-jura text-[16px] font-light tracking-[2px]"
+            :class="data.Team === 'Alpha' ? 'text-alpha' : 'text-bravo'"
+          >
             EQUIPE {{ data.Team?.toUpperCase() }}
           </span>
         </div>
@@ -20,12 +23,16 @@
           </span>
         </div>
         <div>
-          <span class="font-jura text-[16px] font-light tracking-[2px] text-[#ccc]">
+          <span
+            class="font-jura text-[16px] font-light tracking-[2px] text-[#ccc]"
+          >
             ABATES CONSECUTIVOS: {{ data.Streek }}
           </span>
         </div>
         <div>
-          <span class="font-jura text-[16px] font-light tracking-[2px] text-[#ccc]">
+          <span
+            class="font-jura text-[16px] font-light tracking-[2px] text-[#ccc]"
+          >
             JOGADORES: {{ data.Players }}
           </span>
         </div>
@@ -34,17 +41,23 @@
       <!-- GunGame -->
       <template v-else-if="display === 'players' && data.Mode === 'gungame'">
         <div>
-          <span class="font-jura text-[16px] font-light tracking-[2px] text-weapon">
+          <span
+            class="font-jura text-[16px] font-light tracking-[2px] text-weapon"
+          >
             ARMA: {{ data.Weapon }} ({{ data.Level }}/{{ data.Total }})
           </span>
         </div>
         <div>
-          <span class="font-jura text-[16px] font-light tracking-[2px] text-[#ccc]">
+          <span
+            class="font-jura text-[16px] font-light tracking-[2px] text-[#ccc]"
+          >
             ABATES CONSECUTIVOS: {{ data.Streek }}
           </span>
         </div>
         <div>
-          <span class="font-jura text-[16px] font-light tracking-[2px] text-[#ccc]">
+          <span
+            class="font-jura text-[16px] font-light tracking-[2px] text-[#ccc]"
+          >
             JOGADORES: {{ data.Players }}
           </span>
         </div>
@@ -53,12 +66,16 @@
       <!-- FFA / default -->
       <template v-else-if="display === 'players'">
         <div>
-          <span class="font-jura text-[16px] font-light tracking-[2px] text-[#ccc]">
+          <span
+            class="font-jura text-[16px] font-light tracking-[2px] text-[#ccc]"
+          >
             MORTES CONSECUTIVAS: {{ data.Streek }}
           </span>
         </div>
         <div>
-          <span class="font-jura text-[16px] font-light tracking-[2px] text-[#ccc]">
+          <span
+            class="font-jura text-[16px] font-light tracking-[2px] text-[#ccc]"
+          >
             JOGADORES PARTICIPANTES: {{ data.Players }}
           </span>
         </div>
@@ -67,9 +84,13 @@
       <!-- MatchEnd TDM -->
       <template v-else-if="display === 'matchend' && data.Mode === 'tdm'">
         <div>
-          <span class="font-jura text-[20px] font-light tracking-[3px] text-matchend">
+          <span
+            class="font-jura text-[20px] font-light tracking-[3px] text-matchend"
+          >
             EQUIPE
-            <span :class="data.Winner === 'Alpha' ? 'text-alpha' : 'text-bravo'">
+            <span
+              :class="data.Winner === 'Alpha' ? 'text-alpha' : 'text-bravo'"
+            >
               {{ data.Winner?.toUpperCase() }}
             </span>
             VENCEU!
@@ -80,7 +101,9 @@
       <!-- MatchEnd GunGame -->
       <template v-else-if="display === 'matchend' && data.Mode === 'gungame'">
         <div>
-          <span class="font-jura text-[20px] font-light tracking-[3px] text-matchend">
+          <span
+            class="font-jura text-[20px] font-light tracking-[3px] text-matchend"
+          >
             {{ data.Winner }} VENCEU O GUN GAME!
           </span>
         </div>
